@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://mwtecnologiaestrategica.netlify.app/sitemap.xml
+Sitemap: https://scioti.com.br/sitemap.xml

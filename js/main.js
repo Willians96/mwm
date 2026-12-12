@@ -1,6 +1,6 @@
 /**
- * MW Tecnologia Estratégica — Scripts
- * Menu mobile, header no scroll, ano no footer, formulário
+ * scioTI — Scripts
+ * Menu mobile, sombra do header no scroll, ano no rodapé e formulário de contato
  */
 
 (function () {
@@ -13,35 +13,32 @@
   const YEAR_EL = document.querySelector('[data-year]');
   const FORM = document.querySelector('.contact-form');
 
-  /**
-   * Alterna menu mobile (abrir/fechar)
-   */
-  function toggleMenu() {
+  /** Abre ou fecha o menu mobile */
+  function setMenu(open) {
     if (!NAV_TOGGLE || !NAV_MENU) return;
-    const isOpen = NAV_TOGGLE.getAttribute('aria-expanded') === 'true';
-    NAV_TOGGLE.setAttribute('aria-expanded', !isOpen);
-    NAV_MENU.classList.toggle('is-open', !isOpen);
-    document.body.style.overflow = isOpen ? '' : 'hidden';
+    NAV_TOGGLE.setAttribute('aria-expanded', String(open));
+    NAV_TOGGLE.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    NAV_MENU.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   }
 
-  /**
-   * Fecha o menu ao clicar em um link (navegação interna)
-   */
-  function closeMenuOnLinkClick() {
+  function toggleMenu() {
+    setMenu(NAV_TOGGLE.getAttribute('aria-expanded') !== 'true');
+  }
+
+  /** Fecha o menu ao clicar em um link (mobile) ou ao apertar Esc */
+  function initMenuClosing() {
     NAV_LINKS.forEach(function (link) {
       link.addEventListener('click', function () {
-        if (window.matchMedia('(max-width: 767px)').matches) {
-          NAV_TOGGLE.setAttribute('aria-expanded', 'false');
-          NAV_MENU.classList.remove('is-open');
-          document.body.style.overflow = '';
-        }
+        if (window.matchMedia('(max-width: 767px)').matches) setMenu(false);
       });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setMenu(false);
     });
   }
 
-  /**
-   * Adiciona classe no header quando a página é rolada
-   */
+  /** Sombra no header quando a página é rolada */
   function initHeaderScroll() {
     if (!HEADER) return;
     function onScroll() {
@@ -51,69 +48,71 @@
     onScroll();
   }
 
-  /**
-   * Preenche o ano atual no footer
-   */
+  /** Ano atual no rodapé */
   function setFooterYear() {
     if (YEAR_EL) YEAR_EL.textContent = new Date().getFullYear();
   }
 
-  /**
-   * Trata envio do formulário (evita submit real; em produção usar backend)
-   */
+  /** Envio do formulário via FormSubmit (AJAX), com aviso na própria página */
   function initForm() {
     if (!FORM) return;
+    const status = FORM.querySelector('.form-status');
+
+    function show(message, type) {
+      if (!status) return;
+      status.textContent = message;
+      status.className = 'form-status form-status--' + type;
+    }
+
     FORM.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = FORM.querySelector('button[type="submit"]');
-      var originalText = btn ? btn.textContent : '';
+      const btn = FORM.querySelector('button[type="submit"]');
+      const originalText = btn ? btn.textContent : '';
       if (btn) {
         btn.disabled = true;
         btn.textContent = 'Enviando...';
       }
-      
-      var formData = new FormData(FORM);
-      fetch('https://formsubmit.co/ajax/mwmtecnoinfo@gmail.com', {
+      show('', 'ok');
+
+      const formData = new FormData(FORM);
+      fetch('https://formsubmit.co/ajax/scioinformatica@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
+          _subject: 'Novo contato pelo site scioTI',
           Nome: formData.get('name'),
           Email: formData.get('email'),
           WhatsApp: formData.get('phone'),
           Mensagem: formData.get('message')
         })
       })
-      .then(function(res) {
-        if (!res.ok) throw new Error('Network response was not ok');
-        return res.json();
-      })
-      .then(function(data) {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
-        alert('Mensagem enviada com sucesso! Verifique seu e-mail mwmtecnoinfo@gmail.com para ativar o recebimento (apenas na primeira vez).');
-        FORM.reset();
-      })
-      .catch(function() {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = originalText;
-        }
-        alert('Erro ao enviar mensagem. Por favor, tente pelos canais diretos.');
-      });
+        .then(function (res) {
+          if (!res.ok) throw new Error('Falha no envio');
+          return res.json();
+        })
+        .then(function () {
+          show('Mensagem enviada. Retornamos em breve.', 'ok');
+          FORM.reset();
+        })
+        .catch(function () {
+          show('Não foi possível enviar. Fale conosco pelo WhatsApp ou e-mail.', 'error');
+        })
+        .finally(function () {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          }
+        });
     });
   }
 
-  /**
-   * Inicialização
-   */
+  /** Inicialização */
   if (NAV_TOGGLE && NAV_MENU) {
     NAV_TOGGLE.addEventListener('click', toggleMenu);
-    closeMenuOnLinkClick();
+    initMenuClosing();
   }
   initHeaderScroll();
   setFooterYear();

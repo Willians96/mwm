@@ -4,176 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Loja recomendada MWM informatica e consultoria — Os melhores equipamentos de TI.">
-  <meta name="theme-color" content="#0B3D5C">
-  <title>Loja | MWM informatica e consultoria</title>
+  <meta name="description" content="Loja recomendada scioTI — Os melhores equipamentos de TI selecionados para o seu negócio.">
+  <meta name="theme-color" content="#06192B">
+  <title>Loja | scioTI</title>
   <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="img/favicon.png" type="image/png">
-  <style>
-    /* Estilos extras para a loja */
-    .store-hero {
-      background-color: var(--color-blue);
-      color: var(--color-white);
-      padding: var(--space-5) 0 var(--space-4);
-      text-align: center;
-    }
-
-    .store-hero h1 {
-      font-size: 2.5rem;
-      margin-bottom: var(--space-2);
-    }
-
-    .store-hero p {
-      font-size: 1.125rem;
-      opacity: 0.9;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .product-card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      text-align: left;
-      background: #fff;
-      border: 1px solid #f0f0f0;
-      border-radius: 8px;
-      transition: box-shadow 0.2s ease;
-      overflow: hidden;
-    }
-
-    .product-card:hover {
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    }
-
-    .product-image-container {
-      background: #fff;
-      padding: 1.5rem;
-      border-bottom: 1px solid #f0f0f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 220px;
-      position: relative;
-    }
-
-    .product-image {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .product-platform {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 3px 6px;
-      border-radius: 3px;
-      color: white;
-      text-transform: uppercase;
-    }
-
-    .platform-ml {
-      background-color: #3483fa;
-    }
-
-    .platform-shopee {
-      background-color: #ee4d2d;
-    }
-
-    .platform-amazon {
-      background-color: #232F3E;
-    }
-
-    .product-title {
-      font-size: 0.95rem;
-      color: #333;
-      font-weight: 400;
-      line-height: 1.3;
-      margin-bottom: 0.5rem;
-      display: -webkit-box;
-      line-clamp: 2;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex-grow: 1;
-    }
-
-    .product-price-box {
-      margin-bottom: 0.5rem;
-    }
-
-    .product-price {
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: #333;
-      line-height: 1.2;
-    }
-
-    .filter-bar-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: 12px;
-      margin: var(--space-4) 0;
-    }
-
-    .filter-bar {
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem;
-      width: max-content;
-      margin: 0 auto;
-    }
-
-    @media (max-width: 768px) {
-      .filter-bar {
-        justify-content: flex-start;
-        margin: 0;
-        padding-left: var(--space-4);
-        padding-right: var(--space-4);
-      }
-      .filter-bar-wrapper {
-         margin-left: calc(var(--space-4) * -1);
-         margin-right: calc(var(--space-4) * -1);
-         width: auto;
-      }
-    }
-
-    .filter-btn {
-      padding: 8px 18px;
-      border: none;
-      background: #f5f5f5;
-      color: #333;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: #3483fa;
-      color: #fff;
-    }
-  </style>
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 </head>
 
 <body>
-  <header class="header" id="header"
-    style="position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm); z-index: 100;">
+  <header class="header" id="header">
     <div class="header__inner container">
-      <a href="index.html" class="logo" aria-label="MWM informatica e consultoria - Página inicial">
-        <img src="img/logo2.png" alt="" class="logo__img" width="160" height="160">
-        <span class="logo__text" style="color: var(--color-text);">MWM informatica e consultoria</span>
+      <a href="index.html" class="logo" aria-label="scioTI — Página inicial">
+        <img src="img/lockup-scioti.png" alt="scioTI" class="logo__img" width="160" height="40">
       </a>
       <nav class="nav" aria-label="Navegação principal">
         <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu">
@@ -181,7 +31,8 @@
         </button>
         <ul class="nav__menu" id="nav-menu">
           <li><a href="index.html">Início</a></li>
-          <li><a href="loja.html" style="color: var(--color-blue); font-weight: 600;">Loja Recomendada</a></li>
+          <li><a href="loja.html" aria-current="page">Loja recomendada</a></li>
+          <li><a href="index.html#contato" class="btn btn--primary">Diagnóstico gratuito</a></li>
         </ul>
       </nav>
     </div>
@@ -190,23 +41,21 @@
   <main id="main">
     <section class="store-hero">
       <div class="container">
-        <h1>Loja de Equipamentos</h1>
-        <p>Selecionamos os melhores equipamentos com o melhor custo-benefício. Compre com segurança nas maiores lojas do Brasil através de nossas indicações.</p>
+        <h1>Loja de equipamentos</h1>
+        <p>Selecionamos os melhores equipamentos com o melhor custo-benefício. Compre com segurança nas maiores lojas do
+          Brasil através das nossas indicações.</p>
       </div>
     </section>
 
-    <section class="store-content"
-      style="padding: var(--space-4) 0; background-color: var(--color-gray-100); min-height: 50vh;">
+    <section class="store-content">
       <div class="container">
-        <!-- Filtros Navbar Rolável -->
+        <!-- Filtros -->
         <div class="filter-bar-wrapper">
           <div id="filtros-container" class="filter-bar"></div>
         </div>
 
-        <!-- Grid de Produtos -->
-        <ul id="produtos-lista" class="grid grid--3">
-          <!-- Produtos serão inseridos aqui pelo produtos.js -->
-        </ul>
+        <!-- Grid de produtos (preenchido por js/produtos.js) -->
+        <ul id="produtos-lista" class="grid grid--3"></ul>
       </div>
     </section>
   </main>
@@ -214,17 +63,10 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <h2 class="footer__title"
-          style="font-size: 1.5rem; color: var(--color-white); font-weight: 700; margin-bottom: var(--space-2);">MWM
-          informatica e consultoria</h2>
+        <img src="img/lockup-scioti-branco.png" alt="scioTI" class="footer__logo" width="174" height="44">
         <p class="footer__tagline">Organização e estabilidade tecnológica para o seu negócio.</p>
       </div>
-      <div class="footer__contact" style="display: none;">
-        <!-- Links de Contato Ocultados na Loja -->
-      </div>
-      <p class="footer__copy">&copy; <span data-year></span> MWM informatica e consultoria. Todos os direitos
-        reservados.
-      </p>
+      <p class="footer__copy">&copy; <span data-year></span> scioTI. Todos os direitos reservados.</p>
     </div>
   </footer>
 
